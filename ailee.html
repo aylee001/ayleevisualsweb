@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="AYLEE VISUALS - Professional graphics, photography, photo editing, and printing services." />
+    <title>
+      AYLEE VISUALS | Graphics | Photography | Photo Editing | Printing
+    </title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer" />
+    <style>
+      /* Global Styles */
+      :root {
+        --bg-color: #0a0a0a;
+        --text-color: #ffffff;
+        --accent-color: #f28c38;
+        --navy-blue: #1c2526;
+        --frosted-bg: rgba(0, 0, 0, 0.5);
+        --blur-amount: 10px;
+        --font-primary: "Inter", sans-serif;
+        --font-heading: "Roboto", sans-serif;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: var(--font-primary);
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        line-height: 1.6;
+      }
+
+      a {
+        color: var(--text-color);
+        text-decoration: none;
+      }
+
+      /* Frosted Glass Effect */
+      .frosted {
+        background: var(--frosted-bg);
+        backdrop-filter: blur(var(--blur-amount));
+        border-radius: 8px;
+        padding: 1rem;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 0.75rem 1.5rem;
+        background: var(--frosted-bg);
+        backdrop-filter: blur(var(--blur-amount));
+        color: var(--accent-color);
+        border: 1px solid var(--accent-color);
+        border-radius: 4px;
+        cursor: pointer;
+        transition: transform 0.2s, background 0.3s;
+      }
+
+      .btn:hover {
+        background: var(--accent-color);
+        color: var(--bg-color);
+        transform: scale(1.05);
+      }
+
+      /* Navigation */
+      nav.navbar {
+        position: sticky;
+        top: 0;
+        background: var(--bg-color);
+        padding: 1rem;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+      }
+
+      nav.navbar ul {
+        list-style: none;
+        display: flex;
+        gap: 1rem;
+        margin: 0;
+        align-items: center;
+      }
+
+      nav.navbar ul li a {
+        padding: 0.5rem 1rem;
+        border-radius: 4px;
+        transition: background 0.3s;
+        font-family: var(--font-primary);
+        color: var(--text-color);
+      }
+
+      nav.navbar ul li a:hover {
+        background: var(--frosted-bg);
+        color: var(--accent-color);
+      }
+
+      /* Hero Section */
+      .hero {
+        height: 80vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        background: linear-gradient(135deg, var(--bg-color), var(--navy-blue));
+        position: relative;
+      }
+
+      .hero-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .hero-logo {
+        width: 100px;
+        height: auto;
+        filter: drop-shadow(0 0 3px rgba(242, 140, 56, 0.5));
+      }
+
+      .hero h1 {
+        font-family: var(--font-heading);
+        font-size: 3rem;
+        margin: 0;
+        text-shadow: 0 0 5px rgba(242, 140, 56, 0.3);
+      }
+
+      .hero p {
+        font-size: 1.2rem;
+        margin: 1rem 0;
+      }
+
+      .cta {
+        display: inline-block;
+        padding: 0.75rem 1.5rem;
+        background: var(--accent-color);
+        color: var(--bg-color);
+        border: 1px solid var(--accent-color);
+        border-radius: 4px;
+        font-family: var(--font-primary);
+        transition: transform 0.3s, background 0.3s;
+      }
+
+      .cta:hover {
+        background: var(--navy-blue);
+        color: var(--text-color);
+        transform: scale(1.05);
+      }
+
+      /* Animations */
+      .animate-slide-up {
+        opacity: 0;
+        transform: translateY(20px);
+        animation: slideUp 0.8s ease-out forwards;
+      }
+
+      .animate-slide-up:nth-child(1) {
+        animation-delay: 0.2s;
+      }
+      .animate-slide-up:nth-child(2) {
+        animation-delay: 0.4s;
+      }
+      .animate-slide-up:nth-child(3) {
+        animation-delay: 0.6s;
+      }
+
+      .animate-scale-in {
+        opacity: 0;
+        transform: scale(0.8);
+        animation: scaleIn 0.8s ease-out 0.8s forwards;
+      }
+
+      @keyframes slideUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes scaleIn {
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      /* Grid Layouts */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        padding: 2rem;
+      }
+
+      .card {
+        background: var(--frosted-bg);
+        backdrop-filter: blur(var(--blur-amount));
+        border-radius: 8px;
+        padding: 1rem;
+        text-align: center;
+        transition: transform 0.3s;
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+      }
+
+      .card img {
+        width: 100%;
+        height: auto;
+        border-radius: 4px;
+      }
+
+      /* Testimonials */
+      .testimonials {
+        padding: 2rem;
+        text-align: center;
+      }
+
+      .testimonial-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+
+      .modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 2000;
+      }
+
+      .modal-content {
+        max-width: 600px;
+        padding: 2rem;
+        position: relative;
+      }
+
+      .close-modal {
+        position: absolute;
+        top: 10px;
+        right: 15px;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: var(--accent-color);
+      }
+
+      .card.frosted {
+        background: var(--frosted-bg);
+        backdrop-filter: blur(var(--blur-amount));
+        border-radius: 8px;
+        padding: 1rem;
+        text-align: center;
+        transition: transform 0.3s, box-shadow 0.3s;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .card.frosted:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 0 10px rgba(242, 140, 56, 0.5);
+      }
+
+      .card .overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.7);
+        opacity: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: opacity 0.3s;
+      }
+
+      .card:hover .overlay {
+        opacity: 1;
+      }
+
+      .card .overlay p {
+        color: var(--accent-color);
+        font-size: 1.2rem;
+      }
+
+      /* Footer */
+      footer {
+        background: var(--bg-color);
+        padding: 2rem;
+        text-align: center;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      footer .social {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      footer .social a {
+        font-size: 1.5rem;
+      }
+
+      /* About Page */
+      .about-section {
+        padding: 2rem;
+        text-align: center;
+      }
+
+      .team-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        padding: 1rem;
+        justify-items: center;
+      }
+
+      .team-member {
+        max-width: 300px;
+        text-align: center;
+      }
+
+      .team-member h3 {
+        margin: 0.5rem 0;
+        font-family: var(--font-heading);
+        color: var(--text-color);
+      }
+
+      .team-member p {
+        margin: 0;
+        font-family: var(--font-primary);
+        color: var(--text-color);
+      }
+
+      .mission-values {
+        margin-top: 1rem;
+        text-align: left;
+        max-width: 800px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .mission-values li {
+        margin-bottom: 0.5rem;
+      }
+
+      /* Services Page */
+      .services-section {
+        padding: 2rem;
+      }
+
+      /* Portfolio Page */
+      .portfolio-filters {
+        text-align: center;
+        margin: 2rem 0;
+      }
+
+      .portfolio-filters button {
+        margin: 0.5rem;
+        padding: 0.5rem 1rem;
+        background: var(--frosted-bg);
+        border: none;
+        color: var(--text-color);
+        cursor: pointer;
+        border-radius: 4px;
+      }
+
+      /* Contact Page */
+      .contact-form {
+        max-width: 600px;
+        margin: 2rem auto;
+        padding: 2rem;
+      }
+
+      .contact-form input,
+      .contact-form textarea,
+      .contact-form select {
+        width: 100%;
+        padding: 0.75rem;
+        margin-bottom: 1rem;
+        background: rgba(255, 255, 255, 0.1);
+        border: none;
+        color: var(--text-color);
+        border-radius: 4px;
+      }
+
+      /* Mobile Responsiveness */
+      @media (max-width: 768px) {
+        nav.navbar ul {
+          display: none;
+        }
+        .hero-logo {
+          width: 80px;
+        }
+        .hero h1 {
+          font-size: 2rem;
+        }
+        .hero p {
+          font-size: 1rem;
+        }
+        .mission-values {
+          text-align: center;
+        }
+        .mission-values ul {
+          padding-left: 0;
+          list-style-position: inside;
+        }
+        .team-member {
+          max-width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- Home Page -->
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <img
+          src="img/Untitled-2.png"
+          alt="AYLEE VISUALS Logo"
+          class="hero-logo animate-slide-up" />
+        <h1 class="animate-slide-up">AYLEE VISUALS</h1>
+        <p class="animate-slide-up">
+          Professional Graphics | Photography | Photo Editing | and Printing
+          Services
+        </p>
+        <a href="#contact" class="cta animate-scale-in">Get in Touch</a>
+      </div>
+    </section>
+
+    <!-- Services Overview -->
+    <section class="services-overview">
+      <h2 style="text-align: center; padding: 2rem 0">Our Services</h2>
+      <div class="grid">
+        <div class="card">
+          <img src="img/graphics.jpg" alt="Graphics Service" />
+          <h3>Graphics</h3>
+          <p>Custom logos, branding, illustrations.</p>
+          <a href="#services" class="btn">Learn More</a>
+        </div>
+        <div class="card">
+          <img src="img/studio.jpg" alt="Photography Service" />
+          <h3>Photography</h3>
+          <p>Professional shoots for events, products.</p>
+          <a href="#services" class="btn">Learn More</a>
+        </div>
+        <div class="card">
+          <img src="img/photo.jpg" alt="Photo Editing Service" />
+          <h3>Photo Editing</h3>
+          <p>Retouching, color correction.</p>
+          <a href="#services" class="btn">Learn More</a>
+        </div>
+        <div class="card">
+          <img src="img/printing.jpg" alt="Printing Service" />
+          <h3>Printing</h3>
+          <p>High-quality prints for brochures, banners.</p>
+          <a href="#services" class="btn">Learn More</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Teaser -->
+
+    Ay Lee, [9/7/2025 3:38 PM]
+    <section class="portfolio-teaser">
+      <h2 style="text-align: center; padding: 2rem 0">Recent Projects</h2>
+      <div class="grid">
+        <div class="card">
+          <img src="img/proect-1.jpg" alt="Project 1" />
+          <h3>Project 1</h3>
+          <p>Portrait</p>
+        </div>
+        <div class="card">
+          <img src="img/proect-2.jpg" alt="Project 2" />
+          <h3>Project 2</h3>
+          <p>Professional portrait</p>
+        </div>
+        <div class="card">
+          <img src="img/proect-3.jpg" alt="Project 3" />
+          <h3>Project 3</h3>
+          <p>Professional portrait</p>
+        </div>
+        <div class="card">
+          <img src="img/proect-4.jpg" alt="Project 4" />
+          <h3>Project 4</h3>
+          <p>Brand Design</p>
+        </div>
+        <div class="card">
+          <img src="img/proect-5.jpg" alt="Project 5" />
+          <h3>Project 5</h3>
+          <p>Portraits</p>
+        </div>
+        <div class="card">
+          <img src="img/proect-6.jpg" alt="Project 6" />
+          <h3>Project 6</h3>
+          <p>Portraits</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+      <h2>What Our Clients Say</h2>
+      <div class="testimonial-grid">
+        <div class="card frosted">
+          <p>"Amazing work! Highly recommend."</p>
+          <cite>- Client 1</cite>
+        </div>
+        <div class="card frosted">
+          <p>"Professional and creative."</p>
+          <cite>- Client 2</cite>
+        </div>
+        <div class="card frosted">
+          <p>"Exceeded expectations."</p>
+          <cite>- Client 3</cite>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section
+      class="cta-banner"
+      style="
+        text-align: center;
+        padding: 2rem;
+        background: linear-gradient(135deg, var(--navy-blue), var(--bg-color));
+      ">
+      <h2>Ready to Elevate Your Visuals?</h2>
+      <a href="#contact" class="btn">Contact Us Today</a>
+    </section>
+
+    <!-- About Us Page -->
+    <section id="about" class="about-section fade-in">
+      <h1>About AYLEE VISUALS</h1>
+      <p>
+        AYLEE VISUALS, founded by Israel Ayomikun, Photographer, Graphic
+        Designer, and Visual Storyteller, creates powerful images and designs
+        that reflect creativity, emotion, and style.
+      </p>
+      <div class="team-grid">
+        <div class="team-member">
+          <h3>Israel Ayomikun</h3>
+          <p>Photographer, Graphic Designer, Visual Storyteller</p>
+        </div>
+      </div>
+      <h2>Mission & Values</h2>
+      <ul class="mission-values">
+        <li>Creativity: We deliver innovative designs...</li>
+        <li>Quality: We ensure top-notch visuals...</li>
+        <li>Client Focus: We prioritize client satisfaction...</li>
+      </ul>
+    </section>
+
+    <!-- Services Page -->
+    <section id="services" class="services-section fade-in">
+      <h1>Our Services</h1>
+      <div class="grid">
+        <div class="card">
+          <h3>Graphics</h3>
+          <p>Custom logos, branding, illustrations, digital art.</p>
+          <p>Starting at $10</p>
+          <a href="#contact" class="btn">Inquire Now</a>
+        </div>
+        <div class="card">
+          <h3>Photography</h3>
+          <p>Professional shoots for events, products, portraits.</p>
+          <p>Starting at $15</p>
+          <a href="#contact" class="btn">Inquire Now</a>
+        </div>
+        <div class="card">
+          <h3>Photo Editing</h3>
+          <p>Retouching, color correction, compositing.</p>
+          <p>Starting at $5</p>
+          <a href="#contact" class="btn">Inquire Now</a>
+        </div>
+        <div class="card">
+          <h3>Printing</h3>
+          <p>High-quality prints for brochures, banners, business cards.</p>
+          <p>Starting at $20</p>
+          <a href="#contact" class="btn">Inquire Now</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Page -->
+    <section id="portfolio" class="portfolio-section fade-in">
+      <h1>Portfolio</h1>
+      <div class="portfolio-filters">
+        <button onclick="filterPortfolio('all')">All</button>
+        <button onclick="filterPortfolio('graphics')">Graphics</button>
+        <button onclick="filterPortfolio('photography')">Photography</button>
+        <button onclick="filterPortfolio('printing')">Printing</button>
+      </div>
+      <div class="grid" id="portfolio-grid">
+        <div class="card" data-category="graphics">
+          <img src="img/aylee graphics.jpg" alt="Graphics Project" />
+          <h3>Graphics Project</h3>
+          <p>Description.</p>
+        </div>
+        <div class="card" data-category="photography">
+          <img src="img/Untitled-4.jpg" alt="Photography Project" />
+          <h3>Photography Project</h3>
+          <p>Description.</p>
+        </div>
+        <div class="card" data-category="printing">
+          <img src="img/mug.jpg" alt="Printing Project" />
+          <h3>Printing Project</h3>
+          <p>Description.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Page -->
+    <section id="contact" class="contact-section fade-in">
+      <h1>Contact Us</h1>
+      <form class="contact-form frosted">
+        <input type="text" placeholder="Name" required />
+        <input type="email" placeholder="Email" required />
+        <select>
+          <option>Service Interested In</option>
+          <option>Graphics</option>
+          <option>Photography</option>
+          <option>Photo Editing</option>
+          <option>Printing</option>
+        </select>
+        <textarea placeholder="Message" required></textarea>
+        <button type="submit" class="btn">Submit</button>
+      </form>
+      <div style="text-align: center">
+        <p>Lautech Under G Ogbomoso</p>
+        <p>Phone: +2349121011406</p>
+        <p>Email: ayleevisuals@gmail.com</p>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="social">
+        <a
+          href="https://www.instagram.com/aylee_visuals?igsh=dWFybG42azIxZnh2"
+          target="_blank"
+          aria-label="Follow AYLEE VISUALS on Instagram">
+          <i class="fab fa-instagram social-icon"></i>
+        </a>
+        <a
+          href="https://www.linkedin.com/in/isreal-ayomikun-72a127225?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
+          target="_blank"
+          aria-label="Connect with AYLEE VISUALS on LinkedIn">
+          <i class="fab fa-linkedin-in social-icon"></i>
+        </a>
+        <a
+          href="https://wa.me/+2349121011406"
+          target="_blank"
+          aria-label="Contact AYLEE VISUALS on WhatsApp">
+          <i class="fab fa-whatsapp social-icon"></i>
+        </a>
+      </div>
+      <p>&copy; 2025 AYLEE VISUALS. All rights reserved.</p>
+      <a href="#">Privacy Policy</a>
+    </footer>
+
+    <!-- Portfolio Modal -->
+    <div id="portfolio-modal" class="modal" style="display: none">
+      <div class="modal-content frosted">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <img
+          id="modal-image"
+          src=""
+          alt="Project Image"
+          style="width: 100%; border-radius: 4px" />
+        <h2 id="modal-title"></h2>
+        <p id="modal-description"></p>
+      </div>
+    </div>
+
+    <script>
+      // Smooth Scroll for Navigation
+      document.querySelectorAll("nav a").forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          document.querySelector(this.getAttribute("href")).scrollIntoView({
+            behavior: "smooth",
+          });
+        });
+      });
+
+      // Portfolio Filter
+      function filterPortfolio(category) {
+        const items = document.querySelectorAll("#portfolio-grid .card");
+        items.forEach((item) => {
+          if (category === "all" || item.dataset.category === category) {
+            item.style.display = "block";
+          } else {
+            item.style.display = "none";
+          }
+        });
+      }
+
+      // Form Submission (Placeholder)
+      document
+        .querySelector(".contact-form")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          alert("Form submitted!");
+        });
+
+      // Fade-in on Scroll
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("fade-in");
+          }
+        });
+      });
+
+      document.querySelectorAll(".fade-in").forEach((el) => {
+        observer.observe(el);
+      });
+
+      // Modal Functionality
+      function closeModal() {
+        document.getElementById("portfolio-modal").style.display = "none";
+      }
+    </script>
+  </body>
+</html>
